@@ -137,8 +137,8 @@
   input:focus{outline:none;border-color:var(--chalk)}
   .nav-row{display:flex;gap:10px;margin:20px -22px -22px;padding:14px 22px calc(14px + env(safe-area-inset-bottom));position:sticky;bottom:0;background:rgba(66,71,58,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);border-radius:0 0 16px 16px;z-index:5}
   #booking-panel{scroll-margin-top:76px}
-  body.booking .bar{transform:translateY(110%)}
-  .bar{transition:transform .25s}
+  .bar{transition:transform .25s;transform:translateY(110%)}
+  body.show-bar:not(.booking) .bar{transform:none}
   .hint{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
   .nav-row .btn{flex:1}
   .nav-row .btn.ghost{flex:0 0 auto}
@@ -428,6 +428,10 @@
   });
   $('[data-day="0"]').click();
   new IntersectionObserver(([e]) => document.body.classList.toggle("booking", e.isIntersecting), {threshold:.15}).observe($("#book"));
+  // sticky Call/Book bar only after scrolling past "The menu" heading
+  const menuHead = $("#prices .head");
+  const syncBar = () => document.body.classList.toggle("show-bar", menuHead.getBoundingClientRect().bottom < 0);
+  addEventListener("scroll", syncBar, {passive:true}); syncBar();
 
   // 4. details
   const dateText = () => state.day.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
