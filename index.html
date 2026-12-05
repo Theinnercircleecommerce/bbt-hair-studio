@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BBT Hair Studio — Men's Barbershop, Chaweng, Koh Samui</title>
+<meta name="description" content="Sharp cuts, beard trims and full service in Chaweng, Koh Samui. 5.0 on Google. Appointment only. Book your chair.">
+<meta name="theme-color" content="#3f4437">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Oswald:wght@500;600;700&family=Caveat:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wall:#5c6251; --wall-2:#4b5042; --deep:#2c2f27; --line:rgba(239,232,214,.18);
+    --chalk:#efe8d6; --muted:#c3bfae; --dim:#9d9a8a;
+    --pad:clamp(20px,5vw,56px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--deep);color:var(--chalk);font:400 16px/1.55 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+  .stars{display:inline-flex;gap:2px;color:var(--chalk)}
+  .stars .i{width:14px;height:14px}
+  .brush{font-family:"Permanent Marker",cursive;font-weight:400;line-height:.9}
+  .cond{font-family:"Oswald",Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:.95}
+  .script{font-family:"Caveat",cursive;font-weight:700;text-transform:none;letter-spacing:0}
+  .eyebrow{font-family:"Oswald";font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:500;display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+  section{padding:72px var(--pad)}
+  .wrap{max-width:1100px;margin:0 auto}
+  /* chalk-wall texture */
+  .wall{background:
+    radial-gradient(1200px 500px at 20% 0%,rgba(255,255,255,.05),transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--wall)}
+
+  header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px var(--pad);background:rgba(44,47,39,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .logo{display:flex;align-items:baseline;gap:8px}
+  .logo .brush{font-size:28px}
+  .logo .cond{font-size:12px;letter-spacing:.18em;color:var(--muted)}
+  nav{display:none;gap:28px;font-size:14px;color:var(--muted)}
+  nav a:hover{color:var(--chalk)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;padding:14px 22px;border-radius:999px;background:var(--chalk);color:var(--deep);transition:transform .15s,opacity .15s}
+  .btn:active{transform:scale(.97)}
+  .btn.ghost{background:transparent;color:var(--chalk);border:1.5px solid var(--line)}
+  .btn[disabled]{opacity:.35;pointer-events:none}
+  header .btn{padding:10px 18px;font-size:14px}
+
+  /* hero */
+  .hero{padding:0;position:relative;min-height:88svh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero img{position:absolute;inset:0;filter:grayscale(.5) brightness(.5) sepia(.15)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(44,47,39,.1) 25%,var(--deep) 95%)}
+  .hero-in{position:relative;z-index:1;padding:0 var(--pad) 48px;width:100%;max-width:1100px;margin:0 auto;text-align:center}
+  .hero .brush{font-size:clamp(110px,34vw,240px);display:block;transform:rotate(-4deg);text-shadow:0 4px 30px rgba(0,0,0,.35)}
+  .hero .cond{font-size:clamp(30px,9vw,60px);letter-spacing:.08em;margin-top:6px}
+  .hero .koh{display:flex;align-items:center;justify-content:center;gap:14px;font-size:clamp(34px,9vw,56px);margin:2px 0 18px}
+  .hero .koh::before,.hero .koh::after{content:"";width:46px;height:2px;background:var(--chalk);border-radius:2px}
+  .rating{display:flex;justify-content:center;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin-bottom:24px}
+  .rating b{color:var(--chalk)}
+  .hero-ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+  .ticker{overflow:hidden;border-block:1px solid var(--line);padding:12px 0}
+  .ticker div{display:flex;gap:30px;width:max-content;animation:roll 30s linear infinite;font-family:"Oswald";font-weight:600;font-size:18px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .ticker i{font-style:normal;opacity:.6;display:flex;align-items:center}
+  @keyframes roll{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.ticker div{animation:none}}
+
+  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 20px;margin-bottom:32px;flex-wrap:wrap}
+  .head h2{font-size:clamp(48px,12vw,88px);margin-top:10px}
+  .head h2 .script{display:block;font-size:.62em;color:var(--muted);margin-top:4px}
+
+  /* menu */
+  .menu{list-style:none;border-top:1.5px dashed var(--line)}
+  .menu li{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 16px;padding:18px 0;border-bottom:1.5px dashed var(--line)}
+  .menu .name{font-size:19px;font-weight:500}
+  .menu .price{font-family:"Oswald";font-weight:700;font-size:28px}
+  .menu .price small{font-size:.6em;color:var(--muted);margin-right:2px}
+  .menu .time{grid-column:1;font-size:13px;color:var(--muted)}
+  .tag{margin-left:8px;font-family:"Caveat";font-size:20px;color:var(--chalk);transform:rotate(-3deg);display:inline-block}
+
+  /* barbers */
+  .cards{display:grid;gap:18px;grid-template-columns:1fr}
+  .card{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/5;background:var(--wall-2)}
+  .card .info{position:absolute;left:0;right:0;bottom:0;padding:22px;background:linear-gradient(0deg,rgba(44,47,39,.95),rgba(44,47,39,0))}
+  .card h3{font-size:52px}
+  .card p{font-size:14px;color:var(--muted);margin-top:4px}
+  .langs{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+  .langs span{font-size:12px;border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+  .card.soon{border:2px dashed rgba(239,232,214,.4);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;aspect-ratio:auto;min-height:260px}
+  .card.soon .brush{font-size:64px;opacity:.85}
+  .card.soon h3{font-size:40px;margin-top:10px}
+  .card.soon .script{font-size:28px;color:var(--muted)}
+
+  /* story */
+  .story-grid{display:grid;gap:32px}
+  .story blockquote{font-family:"Caveat";font-weight:700;font-size:clamp(46px,11vw,76px);line-height:.95}
+  .story blockquote span{color:var(--muted)}
+  .story p{color:var(--muted);max-width:520px;margin-top:18px}
+  .story .photo{aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--wall-2)}
+
+  /* booking */
+  .book .panel{background:rgba(0,0,0,.14);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:640px}
+  .steps{display:flex;gap:6px;margin-bottom:22px}
+  .steps span{flex:1;height:4px;border-radius:4px;background:var(--line)}
+  .steps span.on{background:var(--chalk)}
+  .step{display:none}
+  .step.show{display:block}
+  .step h3{font-family:"Oswald";font-weight:600;font-size:26px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
+  .step .sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+  .opt{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:16px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:10px;transition:border-color .15s,background .15s}
+  .opt:hover{border-color:rgba(239,232,214,.4)}
+  .opt.sel{border-color:var(--chalk);background:rgba(239,232,214,.08)}
+  .opt .t{flex:1}
+  .opt .t b{display:block;font-size:17px}
+  .opt .t small{color:var(--muted);font-size:13px}
+  .opt .r{font-family:"Oswald";font-weight:700;font-size:20px}
+  .opt .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+  .opt.sel .dot{border-color:var(--chalk)}
+  .opt.sel .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--chalk)}
+  .avatar{width:48px;height:48px;border-radius:50%;overflow:hidden;flex:none;background:var(--wall-2);display:grid;place-items:center;font-family:"Permanent Marker";font-size:20px}
+  .opt.big{padding:20px 16px}
+  .linkbtn{display:block;width:100%;text-align:center;padding:14px;color:var(--muted);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+  .specific{display:none}
+  .specific.show{display:block}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:none}
+  .chip{flex:none;min-width:64px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;text-align:center;font-size:13px;color:var(--muted)}
+  .chip b{display:block;font-family:"Oswald";font-size:22px;color:var(--chalk)}
+  .chip.sel{border-color:var(--chalk);background:rgba(239,232,214,.08)}
+  .times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .times .chip{min-width:0;font-family:"Oswald";font-size:17px;color:var(--chalk)}
+  .times .chip.off{opacity:.3;pointer-events:none;text-decoration:line-through}
+  label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
+  input{width:100%;font:inherit;font-size:17px;color:var(--chalk);background:rgba(0,0,0,.2);border:1.5px solid var(--line);border-radius:12px;padding:14px}
+  input:focus{outline:none;border-color:var(--chalk)}
+  .nav-row{display:flex;gap:10px;margin:20px -22px -22px;padding:14px 22px calc(14px + env(safe-area-inset-bottom));position:sticky;bottom:0;background:rgba(66,71,58,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);border-radius:0 0 16px 16px;z-index:5}
+  #booking-panel{scroll-margin-top:76px}
+  body.booking .bar{transform:translateY(110%)}
+  .bar{transition:transform .25s}
+  .hint{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
+  .nav-row .btn{flex:1}
+  .nav-row .btn.ghost{flex:0 0 auto}
+  .summary{border:1.5px dashed var(--line);border-radius:12px;padding:16px;margin-top:16px;font-size:15px;line-height:1.8}
+  .summary span{color:var(--muted)}
+  .done{text-align:center;padding:20px 0}
+  .done .brush{font-size:56px}
+
+  /* visit */
+  .rows{display:grid;border-top:1.5px dashed var(--line);margin-bottom:28px}
+  .rows a{display:flex;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1.5px dashed var(--line);font-size:17px}
+  .rows span{color:var(--muted);display:inline-flex;align-items:center;gap:10px}
+  .rows b{display:inline-flex;align-items:center;gap:6px;justify-content:flex-end}
+  .rows b{text-align:right}
+
+  footer{padding:28px var(--pad);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line)}
+
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(44,47,39,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .bar .btn{width:100%}
+
+  @media (min-width:800px){
+    body{padding-bottom:0}
+    .bar{display:none}
+    nav{display:flex}
+    .cards{grid-template-columns:repeat(3,1fr)}
+    .card.soon{aspect-ratio:4/5}
+    .story-grid{grid-template-columns:1.2fr 1fr;align-items:center}
+    section{padding:100px var(--pad)}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <a class="logo" href="#"><span class="brush">BBT</span><span class="cond">Hair Studio</span></a>
+  <nav><a href="#prices">Prices</a><a href="#barbers">Barbers</a><a href="#story">Story</a><a href="#visit">Visit</a></nav>
+  <a class="btn" href="#booking-panel">Book</a>
+</header>
+
+<section class="hero">
+  <img src="https://bbthairstudio.com/api/images/e88c380d-83a9-4255-990c-b1ecdbe66d8f" alt="Inside BBT Hair Studio">
+  <div class="hero-in">
+    <h1><span class="brush">BBT</span><span class="cond" style="display:block">Hair Studio</span><span class="script koh">Koh Samui</span></h1>
+    <div class="rating"><span class="stars"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></span><span><b>5.0</b> on Google · 51 reviews</span></div>
+    <div class="hero-ctas">
+      <a class="btn" href="#booking-panel">Book your chair <svg class="i"><use href="#i-arrow"/></svg></a>
+      <a class="btn ghost" href="#prices">See prices</a>
+    </div>
+  </div>
+</section>
+
+<div class="ticker wall" aria-hidden="true"><div>
+  <span>Haircut</span><i><svg class="i"><use href="#i-scissors"/></svg></i><span>Beard trim</span><i><svg class="i"><use href="#i-scissors"/></svg></i><span>Shave</span><i><svg class="i"><use href="#i-scissors"/></svg></i><span>Hair wash</span><i><svg class="i"><use href="#i-scissors"/></svg></i><span>Full service</span><i><svg class="i"><use href="#i-scissors"/></svg></i><span>Good vibes only</span><i><svg class="i"><use href="#i-scissors"/></svg></i>
+  <span>Haircut</span><i><svg class="i"><use href="#i-scissors"/></svg></i><span>Beard trim</span><i><svg class="i"><use href="#i-scissors"/></svg></i><span>Shave</span><i><svg class="i"><use href="#i-scissors"/></svg></i><span>Hair wash</span><i><svg class="i"><use href="#i-scissors"/></svg></i><span>Full service</span><i><svg class="i"><use href="#i-scissors"/></svg></i><span>Good vibes only</span><i><svg class="i"><use href="#i-scissors"/></svg></i>
+</div></div>
+
+<section id="prices">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">Price list</div><h2 class="cond">The menu</h2></div>
+      <p style="color:var(--muted);max-width:280px;font-size:14px">Prices in Thai baht. Appointment only, so your chair is ready when you walk in.</p>
+    </div>
+    <ul class="menu">
+      <li><span class="name">Haircut</span><span class="price"><small>฿</small>400</span><span class="time">40 min</span></li>
+      <li><span class="name">Beard trim / shave</span><span class="price"><small>฿</small>250</span><span class="time">25 min</span></li>
+      <li><span class="name">Haircut &amp; beard trim</span><span class="price"><small>฿</small>600</span><span class="time">60 min</span></li>
+      <li><span class="name">Haircut &amp; wash</span><span class="price"><small>฿</small>600</span><span class="time">50 min</span></li>
+      <li><span class="name">Full service <span class="tag">best value!</span></span><span class="price"><small>฿</small>900</span><span class="time">80 min</span></li>
+      <li><span class="name">Hair wash</span><span class="price"><small>฿</small>200</span><span class="time">20 min</span></li>
+      <li><span class="name">Waxing: nose &amp; ears</span><span class="price"><small>฿</small>200</span><span class="time">30 min</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="barbers" class="wall">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">Your barbers</div><h2 class="cond">Two chairs<span class="script">…and a third on the way</span></h2></div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <img src="https://bbthairstudio.com/api/images/39f293d1-c4da-43a4-b836-0716956b9ac4" alt="Barber George">
+        <div class="info">
+          <h3 class="cond">George</h3>
+          <p>3 years behind the chair.</p>
+          <div class="langs"><span>Thai</span><span>English</span><span>A little Dutch</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://bbthairstudio.com/api/images/4b7e1f54-3fd1-4033-8b69-1bea7d1f55d6" alt="Barber Little">
+        <div class="info">
+          <h3 class="cond">Little</h3>
+          <p>Everyone's welcome in this chair.</p>
+          <div class="langs"><span>Thai</span><span>English</span></div>
+        </div>
+      </div>
+      <div class="card soon">
+        <span class="brush">3rd</span>
+        <h3 class="cond">Chair opening soon</h3>
+        <span class="script">More chairs, less waiting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="story" class="story">
+  <div class="wrap story-grid">
+    <div>
+      <div class="eyebrow" style="margin-bottom:18px">Our story</div>
+      <blockquote>Born in Esan.<br><span>Built in Samui.</span></blockquote>
+      <p>I arrived on Koh Samui in 2024 with zero English and one goal: open my own shop. BBT is the result of that dedication. Step in, feel the energy, and walk out with Samui's sharpest cut.</p>
+    </div>
+    <div class="photo"><img src="https://bbthairstudio.com/api/images/3e3d8496-afb5-4cc8-a919-fe08927dcfa2" alt="A fresh cut at BBT"></div>
+  </div>
+</section>
+
+<section id="book" class="book wall">
+  <div class="wrap">
+    <div class="head"><div><div class="eyebrow">Appointment only</div><h2 class="cond">Book your chair</h2></div></div>
+    <div class="panel" id="booking-panel">
+      <div class="steps"><span class="on"></span><span></span><span></span><span></span></div>
+
+      <!-- 1 barber -->
+      <div class="step show" data-step="1">
+        <h3>Choose a barber</h3>
+        <p class="sub">We'll put you with whoever's free first.</p>
+        <button class="opt big sel" data-barber="any">
+          <span class="avatar"><svg class="i" style="width:22px;height:22px"><use href="#i-shuffle"/></svg></span>
+          <span class="t"><b>Any barber</b><small>Fastest. We pick for you.</small></span>
+          <span class="dot"></span>
+        </button>
+        <button class="linkbtn" id="pickSpecific">Choose a specific barber</button>
+        <div class="specific" id="specific">
+          <button class="opt" data-barber="George">
+            <span class="avatar"><img src="https://bbthairstudio.com/api/images/39f293d1-c4da-43a4-b836-0716956b9ac4" alt=""></span>
+            <span class="t"><b>George</b><small>Thai · English · a little Dutch</small></span>
+            <span class="dot"></span>
+          </button>
+          <button class="opt" data-barber="Little">
+            <span class="avatar"><img src="https://bbthairstudio.com/api/images/4b7e1f54-3fd1-4033-8b69-1bea7d1f55d6" alt=""></span>
+            <span class="t"><b>Little</b><small>Thai · English</small></span>
+            <span class="dot"></span>
+          </button>
+        </div>
+        <div class="nav-row"><button class="btn" data-next>Next: service <svg class="i"><use href="#i-arrow"/></svg></button></div>
+      </div>
+
+      <!-- 2 service -->
+      <div class="step" data-step="2">
+        <h3>Pick a service</h3>
+        <p class="sub">Prices in Thai baht.</p>
+        <div id="services"></div>
+        <div class="nav-row"><button class="btn ghost" data-back><svg class="i"><use href="#i-back"/></svg></button><button class="btn" data-next disabled>Next: time <svg class="i"><use href="#i-arrow"/></svg></button></div>
+      </div>
+
+      <!-- 3 time -->
+      <div class="step" data-step="3">
+        <h3>Date &amp; time</h3>
+        <p class="sub">Pick a day, then a time.</p>
+        <div class="chips" id="days"></div>
+        <div class="times" id="times"></div>
+        <div class="nav-row"><button class="btn ghost" data-back><svg class="i"><use href="#i-back"/></svg></button><button class="btn" data-next disabled>Next: your details <svg class="i"><use href="#i-arrow"/></svg></button></div>
+      </div>
+
+      <!-- 4 details -->
+      <div class="step" data-step="4">
+        <h3>Your details</h3>
+        <p class="sub">So we know who's coming.</p>
+        <label for="nm">Name</label><input id="nm" autocomplete="name" placeholder="Your name">
+        <label for="ph">Phone or WhatsApp</label><input id="ph" type="tel" autocomplete="tel" inputmode="tel" placeholder="+66 81 234 5678">
+        <label for="em">Email</label><input id="em" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+        <p class="hint" id="contactHint">Fill in a phone number or an email so we can confirm.</p>
+        <div class="summary" id="summary"></div>
+        <div class="nav-row"><button class="btn ghost" data-back><svg class="i"><use href="#i-back"/></svg></button><button class="btn" id="confirm" disabled>Confirm booking</button></div>
+      </div>
+
+      <!-- done -->
+      <div class="step" data-step="5">
+        <div class="done">
+          <div class="brush">See you soon!</div>
+          <p class="sub" id="doneText" style="margin-top:14px"></p>
+          <a class="btn" id="waBtn" target="_blank" rel="noopener"><svg class="i"><use href="#i-chat"/></svg> Send to BBT on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="head"><div><div class="eyebrow">Find us</div><h2 class="cond">Chaweng<span class="script">Koh Samui</span></h2></div></div>
+    <div class="rows">
+      <a href="https://maps.app.goo.gl/uF2JfM5TUTABjNQP9"><span><svg class="i"><use href="#i-pin"/></svg> Directions</span><b>Open in Maps <svg class="i"><use href="#i-arrow"/></svg></b></a>
+      <a href="tel:+66644291610"><span><svg class="i"><use href="#i-phone"/></svg> Call</span><b>064 429 1610</b></a>
+      <a href="#booking-panel"><span><svg class="i"><use href="#i-calendar"/></svg> Opening hours</span><b>Appointment only · Book a chair <svg class="i"><use href="#i-arrow"/></svg></b></a>
+      <a href="https://maps.app.goo.gl/uF2JfM5TUTABjNQP9"><span><svg class="i"><use href="#i-star"/></svg> Reviews</span><b>5.0 · 51 on Google <svg class="i"><use href="#i-arrow"/></svg></b></a>
+      <a href="https://instagram.com/bbthairstudio.kohsamui"><span><svg class="i"><use href="#i-insta"/></svg> Instagram</span><b>@bbthairstudio.kohsamui <svg class="i"><use href="#i-arrow"/></svg></b></a>
+    </div>
+    <a class="btn" href="#booking-panel">Book your chair <svg class="i"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+<footer><span>© 2026 BBT Hair Studio · Koh Samui</span><span class="script" style="font-size:20px">Good vibes only</span></footer>
+
+<div class="bar">
+  <a class="btn ghost" href="tel:+66644291610"><svg class="i"><use href="#i-phone"/></svg> Call</a>
+  <a class="btn" href="#booking-panel">Book your chair</a>
+</div>
+
+<script>
+(() => {
+  const SERVICES = [
+    ["Haircut",40,400],["Beard trim / shave",25,250],["Haircut & beard trim",60,600],
+    ["Haircut & wash",50,600],["Full service",80,900],["Hair wash",20,200],["Waxing: nose & ears",30,200]
+  ];
+  const state = { barber:"any", service:null, day:null, time:null };
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const steps = $$(".step"), bars = $$(".steps span");
+  let cur = 1;
+
+  function go(n){
+    cur = n;
+    steps.forEach(s => s.classList.toggle("show", +s.dataset.step === n));
+    bars.forEach((b,i) => b.classList.toggle("on", i < Math.min(n,4)));
+    if (n === 4) renderSummary();
+    $("#booking-panel").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  $$("[data-next]").forEach(b => b.onclick = () => go(cur + 1));
+  $$("[data-back]").forEach(b => b.onclick = () => go(cur - 1));
+  const nextOf = n => $(`.step[data-step="${n}"] [data-next]`);
+
+  // 1. barber — "Any" preselected; specific list hidden until asked
+  $$("[data-barber]").forEach(b => b.onclick = () => {
+    $$("[data-barber]").forEach(x => x.classList.remove("sel"));
+    b.classList.add("sel"); state.barber = b.dataset.barber;
+  });
+  $("#pickSpecific").onclick = () => {
+    const box = $("#specific"); const open = box.classList.toggle("show");
+    $("#pickSpecific").textContent = open ? "Hide barbers" : "Choose a specific barber";
+  };
+
+  // 2. service
+  $("#services").innerHTML = SERVICES.map(([n,m,p],i) =>
+    `<button class="opt" data-svc="${i}"><span class="t"><b>${n}</b><small>${m} min</small></span><span class="r">฿${p}</span></button>`).join("");
+  $$("[data-svc]").forEach(b => b.onclick = () => {
+    $$("[data-svc]").forEach(x => x.classList.remove("sel"));
+    b.classList.add("sel"); state.service = SERVICES[+b.dataset.svc];
+    nextOf(2).disabled = false;
+  });
+
+  // 3. day + time (next 10 days, 10:00–20:00)
+  const fmtDay = d => d.toLocaleDateString("en-GB",{weekday:"short"});
+  const days = [...Array(10)].map((_,i) => { const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()+i); return d; });
+  $("#days").innerHTML = days.map((d,i) =>
+    `<button class="chip" data-day="${i}">${i===0?"Today":fmtDay(d)}<b>${d.getDate()}</b>${d.toLocaleDateString("en-GB",{month:"short"})}</button>`).join("");
+  const SLOTS = ["10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00"];
+  function renderTimes(){
+    const now = new Date(), isToday = state.day && state.day.toDateString() === now.toDateString();
+    $("#times").innerHTML = SLOTS.map(t => {
+      const past = isToday && +t.slice(0,2) <= now.getHours();
+      return `<button class="chip${past?" off":""}" data-time="${t}">${t}</button>`;
+    }).join("");
+    $$("[data-time]").forEach(b => b.onclick = () => {
+      $$("[data-time]").forEach(x => x.classList.remove("sel"));
+      b.classList.add("sel"); state.time = b.dataset.time; nextOf(3).disabled = false;
+    });
+  }
+  $$("[data-day]").forEach(b => b.onclick = () => {
+    $$("[data-day]").forEach(x => x.classList.remove("sel"));
+    b.classList.add("sel"); state.day = days[+b.dataset.day]; state.time = null;
+    nextOf(3).disabled = true; renderTimes();
+  });
+  $('[data-day="0"]').click();
+  new IntersectionObserver(([e]) => document.body.classList.toggle("booking", e.isIntersecting), {threshold:.15}).observe($("#book"));
+
+  // 4. details
+  const dateText = () => state.day.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+  function renderSummary(){
+    const [n,m,p] = state.service;
+    $("#summary").innerHTML =
+      `<span>Barber</span> ${state.barber === "any" ? "Any barber" : state.barber}<br>
+       <span>Service</span> ${n} · ${m} min · ฿${p}<br>
+       <span>When</span> ${dateText()} at ${state.time}`;
+  }
+  const emailOk = () => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("#em").value.trim());
+  const phoneOk = () => $("#ph").value.replace(/\D/g,"").length >= 8;
+  const check = () => {
+    const contact = phoneOk() || emailOk();
+    $("#contactHint").style.visibility = contact ? "hidden" : "visible";
+    $("#confirm").disabled = !($("#nm").value.trim() && contact);
+  };
+  ["#nm","#ph","#em"].forEach(id => $(id).oninput = check);
+
+  $("#confirm").onclick = () => {
+    // "Any barber" gets a random barber assigned
+    const barber = state.barber === "any" ? ["George","Little"][Math.floor(Math.random()*2)] : state.barber;
+    const [n,m,p] = state.service;
+    $("#doneText").textContent = `${n} with ${barber}, ${dateText()} at ${state.time}. Tap below to send it to the shop.`;
+    const msg = `Hi BBT! Booking request:\n${n} (${m} min, ฿${p})\nBarber: ${barber}${state.barber==="any"?" (any)":""}\n${dateText()} at ${state.time}\nName: ${$("#nm").value.trim()}${phoneOk() ? `\nPhone: ${$("#ph").value.trim()}` : ""}${emailOk() ? `\nEmail: ${$("#em").value.trim()}` : ""}`;
+    $("#waBtn").href = "https://wa.me/66644291610?text=" + encodeURIComponent(msg);
+    go(5);
+  };
+})();
+</script>
+</body>
+</html>
