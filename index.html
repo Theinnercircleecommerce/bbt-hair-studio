@@ -79,6 +79,17 @@
   .menu .price{font-family:"Oswald";font-weight:700;font-size:28px}
   .menu .price small{font-size:.6em;color:var(--muted);margin-right:2px}
   .menu .time{grid-column:1;font-size:13px;color:var(--muted)}
+  .callout{margin-top:28px;border:2px dashed rgba(239,232,214,.45);border-radius:14px;padding:22px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 16px;align-items:center}
+  .callout .ic{width:48px;height:48px;border-radius:50%;background:var(--wall);display:grid;place-items:center}
+  .callout .ic .i{width:22px;height:22px}
+  .callout h3{font-family:"Oswald";font-weight:600;font-size:22px;text-transform:uppercase;letter-spacing:.03em;line-height:1.1}
+  .callout p{color:var(--muted);font-size:14px;margin-top:4px}
+  .callout .badge{display:block;width:max-content}
+  .callout .price{font-family:"Oswald";font-weight:700;font-size:30px}
+  .callout .price small{font-size:.6em;color:var(--muted);margin-right:2px}
+  .callout .btn{grid-column:1/-1;margin-top:12px}
+  .opt.special{border-style:dashed}
+  .badge{display:inline-block;margin-left:8px;font-family:"Caveat";font-size:19px;transform:rotate(-3deg)}
   .tag{margin-left:8px;font-family:"Caveat";font-size:20px;color:var(--chalk);transform:rotate(-3deg);display:inline-block}
 
   /* barbers */
@@ -183,6 +194,7 @@
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
     <symbol id="i-insta" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
   </defs>
 </svg>
@@ -225,6 +237,12 @@
       <li><span class="name">Hair wash</span><span class="price"><small>฿</small>200</span><span class="time">20 min</span></li>
       <li><span class="name">Waxing: nose &amp; ears</span><span class="price"><small>฿</small>200</span><span class="time">30 min</span></li>
     </ul>
+    <div class="callout">
+      <span class="ic"><svg class="i"><use href="#i-home"/></svg></span>
+      <div><span class="badge" style="margin:0 0 2px">Special</span><h3>Call-out service</h3><p>Your barber comes to you: hotel, villa or home.</p></div>
+      <span class="price"><small>฿</small>1500</span>
+      <a class="btn ghost" href="#booking-panel" data-callout>Book a call-out <svg class="i"><use href="#i-arrow"/></svg></a>
+    </div>
   </div>
 </section>
 
@@ -325,6 +343,7 @@
         <label for="nm">Name</label><input id="nm" autocomplete="name" placeholder="Your name">
         <label for="ph">Phone or WhatsApp</label><input id="ph" type="tel" autocomplete="tel" inputmode="tel" placeholder="+66 81 234 5678">
         <label for="em">Email</label><input id="em" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+        <div id="addrWrap" hidden><label for="ad">Where should we come?</label><input id="ad" autocomplete="street-address" placeholder="Hotel name + room, or villa address"></div>
         <p class="hint" id="contactHint">Fill in a phone number or an email so we can confirm.</p>
         <div class="summary" id="summary"></div>
         <div class="nav-row"><button class="btn ghost" data-back><svg class="i"><use href="#i-back"/></svg></button><button class="btn" id="confirm" disabled>Confirm booking</button></div>
@@ -367,7 +386,8 @@
 (() => {
   const SERVICES = [
     ["Haircut",40,400],["Beard trim / shave",25,250],["Haircut & beard trim",60,600],
-    ["Haircut & wash",50,600],["Full service",80,900],["Hair wash",20,200],["Waxing: nose & ears",30,200]
+    ["Haircut & wash",50,600],["Full service",80,900],["Hair wash",20,200],["Waxing: nose & ears",30,200],
+    ["Call-out: we come to you",0,1500,true]
   ];
   const state = { barber:"any", service:null, day:null, time:null };
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -396,8 +416,8 @@
   };
 
   // 2. service
-  $("#services").innerHTML = SERVICES.map(([n,m,p],i) =>
-    `<button class="opt" data-svc="${i}"><span class="t"><b>${n}</b><small>${m} min</small></span><span class="r">฿${p}</span></button>`).join("");
+  $("#services").innerHTML = SERVICES.map(([n,m,p,callout],i) =>
+    `<button class="opt${callout?" special":""}" data-svc="${i}"><span class="t"><b>${n}${callout?'<span class="badge">special</span>':""}</b><small>${callout?"Hotel, villa or home":m+" min"}</small></span><span class="r">฿${p}</span></button>`).join("");
   $$("[data-svc]").forEach(b => b.onclick = () => {
     $$("[data-svc]").forEach(x => x.classList.remove("sel"));
     b.classList.add("sel"); state.service = SERVICES[+b.dataset.svc];
@@ -427,6 +447,7 @@
     nextOf(3).disabled = true; renderTimes();
   });
   $('[data-day="0"]').click();
+  $$("[data-callout]").forEach(a => a.addEventListener("click", () => { go(1); $(`[data-svc="${SERVICES.length-1}"]`).click(); }));
   new IntersectionObserver(([e]) => document.body.classList.toggle("booking", e.isIntersecting), {threshold:.15}).observe($("#book"));
   // sticky Call/Book bar only after scrolling past "The menu" heading
   const menuHead = $("#prices .head");
@@ -437,26 +458,29 @@
   const dateText = () => state.day.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
   function renderSummary(){
     const [n,m,p] = state.service;
+    $("#addrWrap").hidden = !isCallout(); check();
     $("#summary").innerHTML =
       `<span>Barber</span> ${state.barber === "any" ? "Any barber" : state.barber}<br>
-       <span>Service</span> ${n} · ${m} min · ฿${p}<br>
+       <span>Service</span> ${n} · ${m ? m+" min · " : ""}฿${p}<br>${isCallout() ? `<span>Where</span> ${$("#ad").value.trim() || "add below"}<br>` : ""}
        <span>When</span> ${dateText()} at ${state.time}`;
   }
+  const isCallout = () => !!(state.service && state.service[3]);
   const emailOk = () => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("#em").value.trim());
   const phoneOk = () => $("#ph").value.replace(/\D/g,"").length >= 8;
   const check = () => {
     const contact = phoneOk() || emailOk();
-    $("#contactHint").style.visibility = contact ? "hidden" : "visible";
-    $("#confirm").disabled = !($("#nm").value.trim() && contact);
+    $("#contactHint").style.display = contact ? "none" : "block";
+    $("#confirm").disabled = !($("#nm").value.trim() && contact && (!isCallout() || $("#ad").value.trim().length >= 4));
   };
-  ["#nm","#ph","#em"].forEach(id => $(id).oninput = check);
+  ["#nm","#ph","#em","#ad"].forEach(id => $(id).oninput = check);
+  $("#ad").addEventListener("input", renderSummary);
 
   $("#confirm").onclick = () => {
     // "Any barber" gets a random barber assigned
     const barber = state.barber === "any" ? ["George","Little"][Math.floor(Math.random()*2)] : state.barber;
     const [n,m,p] = state.service;
     $("#doneText").textContent = `${n} with ${barber}, ${dateText()} at ${state.time}. Tap below to send it to the shop.`;
-    const msg = `Hi BBT! Booking request:\n${n} (${m} min, ฿${p})\nBarber: ${barber}${state.barber==="any"?" (any)":""}\n${dateText()} at ${state.time}\nName: ${$("#nm").value.trim()}${phoneOk() ? `\nPhone: ${$("#ph").value.trim()}` : ""}${emailOk() ? `\nEmail: ${$("#em").value.trim()}` : ""}`;
+    const msg = `Hi BBT! Booking request:\n${n} (${m ? m+" min, " : ""}฿${p})${isCallout() ? `\nAddress: ${$("#ad").value.trim()}` : ""}\nBarber: ${barber}${state.barber==="any"?" (any)":""}\n${dateText()} at ${state.time}\nName: ${$("#nm").value.trim()}${phoneOk() ? `\nPhone: ${$("#ph").value.trim()}` : ""}${emailOk() ? `\nEmail: ${$("#em").value.trim()}` : ""}`;
     $("#waBtn").href = "https://wa.me/66644291610?text=" + encodeURIComponent(msg);
     go(5);
   };
